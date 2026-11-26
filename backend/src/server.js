@@ -85,20 +85,24 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Initialize database and start HTTP server
-async function startServer() {
-  await initDatabase();
-  app.listen(PORT, () => {
-    console.log(`================================================================`);
-    console.log(` UniTrade Platform live on http://localhost:${PORT}`);
-    console.log(` Institution: Uganda Christian University (UCU)`);
-    console.log(` Health Check: http://localhost:${PORT}/api/health`);
-    console.log(` Uploads:      http://localhost:${PORT}/uploads`);
-    console.log(` Mode:         ${isEmbedded() ? 'Embedded Persistence (Auto)' : 'MySQL Production'}`);
-    console.log(`================================================================`);
-  });
+// Initialize database and start HTTP server when run standalone (not serverless)
+if (process.env.VERCEL !== '1') {
+  async function startServer() {
+    await initDatabase();
+    app.listen(PORT, () => {
+      console.log(`================================================================`);
+      console.log(` UniTrade Platform live on http://localhost:${PORT}`);
+      console.log(` Institution: Uganda Christian University (UCU)`);
+      console.log(` Health Check: http://localhost:${PORT}/api/health`);
+      console.log(` Uploads:      http://localhost:${PORT}/uploads`);
+      console.log(` Mode:         ${isEmbedded() ? 'Embedded Persistence (Auto)' : 'MySQL Production'}`);
+      console.log(`================================================================`);
+    });
+  }
+  startServer();
+} else {
+  // In Vercel serverless, initialize db synchronously or on first request
+  initDatabase().catch(err => console.error('[UniTrade DB Init Error]:', err));
 }
-
-startServer();
 
 module.exports = app;
