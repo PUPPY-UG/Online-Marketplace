@@ -1,7 +1,7 @@
 // Client-Side Database & Mock Gateway for GitHub Pages Static Deployment
 // Automatically activates when running on puppy-ug.github.io
 
-const STORAGE_KEY = 'unitrade_campus_db_v6_seeded';
+const STORAGE_KEY = 'unitrade_campus_db_v7_seeded';
 
 const INITIAL_DATA = {
   users: [
@@ -28,6 +28,24 @@ const INITIAL_DATA = {
   ],
   items: [
     {
+      id: 7,
+      seller_id: 2,
+      seller_name: 'Rinah Amumpeire',
+      seller_phone: '0706610966',
+      seller_residence: 'Bishop Barham College Hall',
+      seller_email: 'amumpeirerinah484@gmail.com',
+      title: 'Samsung Galaxy A-Series Smartphone (128GB Storage, Dual SIM, 4G)',
+      description: 'Clean smartphone with excellent battery life, crystal clear display and high-quality cameras. Perfect for university coursework, WhatsApp student groups, and research.',
+      price: 360000,
+      category: 'Electronics and Gadgets',
+      condition_state: 'Like New',
+      image_url: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      is_available: true,
+      created_at: '2026-11-26T18:00:00.000Z'
+    },
+
+    {
       id: 1,
       seller_id: 2,
       title: 'Business Information Systems & E-Commerce Textbook',
@@ -37,6 +55,7 @@ const INITIAL_DATA = {
       condition_state: 'Like New',
       image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-20T10:00:00.000Z'
     },
     {
@@ -49,6 +68,7 @@ const INITIAL_DATA = {
       condition_state: 'Used',
       image_url: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-21T09:30:00.000Z'
     },
     {
@@ -61,6 +81,7 @@ const INITIAL_DATA = {
       condition_state: 'Like New',
       image_url: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-22T14:15:00.000Z'
     },
     {
@@ -73,6 +94,7 @@ const INITIAL_DATA = {
       condition_state: 'New',
       image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-23T11:00:00.000Z'
     },
     {
@@ -85,6 +107,7 @@ const INITIAL_DATA = {
       condition_state: 'New',
       image_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-24T08:20:00.000Z'
     },
     {
@@ -97,6 +120,7 @@ const INITIAL_DATA = {
       condition_state: 'Like New',
       image_url: 'https://images.unsplash.com/photo-1594213114663-ddf4f240f08f?w=600&auto=format&fit=crop&q=80',
       status: 'active',
+      is_available: true,
       created_at: '2026-11-25T16:45:00.000Z'
     }
   ],
@@ -113,7 +137,7 @@ const INITIAL_DATA = {
 // Automatically purge any previous stored sessions and local state
 try {
   if (typeof window !== 'undefined' && window.localStorage) {
-    const staleKeys = ['unitrade_campus_db', 'unitrade_campus_db_v2', 'unitrade_campus_db_v3', 'unitrade_campus_db_v3_clean', 'unitrade_campus_db_v4_clean', 'unitrade_campus_db_v5_clean'];
+    const staleKeys = ['unitrade_campus_db', 'unitrade_campus_db_v2', 'unitrade_campus_db_v3', 'unitrade_campus_db_v3_clean', 'unitrade_campus_db_v4_clean', 'unitrade_campus_db_v5_clean', 'unitrade_campus_db_v6_seeded'];
     staleKeys.forEach(k => localStorage.removeItem(k));
     localStorage.removeItem('unitrade_token');
   }
@@ -651,6 +675,7 @@ export const mockStorage = {
       image_url: itemData.image_url || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600',
       is_available: true,
       status: 'active',
+      is_available: true,
       created_at: new Date().toISOString()
     };
     data.items.push(newItem);

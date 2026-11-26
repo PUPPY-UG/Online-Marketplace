@@ -58,7 +58,7 @@ export default function ProductCard({ item, onToast }) {
         </div>
 
         {/* Stock Status Badge */}
-        {!item.is_available && (
+        {item.is_available === false && (
           <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center">
             <span className="bg-rose-600 text-white font-extrabold text-xs px-3 py-1.5 rounded-full uppercase tracking-wider shadow-lg">
               Sold / Unavailable

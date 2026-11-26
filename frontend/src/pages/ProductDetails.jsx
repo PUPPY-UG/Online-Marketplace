@@ -137,7 +137,7 @@ export default function ProductDetails({ onToast }) {
             </div>
 
             {/* Availability Overlay */}
-            {!item.is_available && (
+            {item.is_available === false && (
               <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex items-center justify-center">
                 <span className="bg-rose-600 text-white text-sm font-black px-4 py-2 rounded-full uppercase tracking-wider shadow-xl">
                   Product Sold / Unavailable
@@ -192,7 +192,7 @@ export default function ProductDetails({ onToast }) {
             </div>
 
             {/* Stock & Purchase Section */}
-            {item.is_available ? (
+            {item.is_available !== false ? (
               <div className="space-y-4 pt-2">
                 
                 {/* Quantity Selector */}
