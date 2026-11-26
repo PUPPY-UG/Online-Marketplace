@@ -49,7 +49,8 @@ async function request(endpoint, options = {}) {
   return data;
 }
 
-const isStatic = mockStorage.isStaticMode();
+// Check if we are running in static-only mode (GitHub Pages) or live full-stack (Vercel / Local Server)
+const isStatic = window.location.hostname.includes('github.io') || window.location.protocol === 'file:';
 
 export const api = {
   // Authentication & OTP (Passwordless for Buyers/Sellers, Password for Admin)
