@@ -1,7 +1,7 @@
 // Client-Side Database & Mock Gateway for GitHub Pages Static Deployment
 // Automatically activates when running on puppy-ug.github.io
 
-const STORAGE_KEY = 'unitrade_campus_db_v5_clean';
+const STORAGE_KEY = 'unitrade_campus_db_v6_seeded';
 
 const INITIAL_DATA = {
   users: [
@@ -14,9 +14,92 @@ const INITIAL_DATA = {
       campus_residence: 'Main Campus Administration Building',
       student_id: 'KBA7674',
       status: 'active'
+    },
+    {
+      id: 2,
+      full_name: 'Rinah Amumpeire',
+      email: 'amumpeirerinah484@gmail.com',
+      phone: '0706610966',
+      role: 'seller',
+      campus_residence: 'Bishop Barham College Hall',
+      student_id: 'KBA7674',
+      status: 'active'
     }
   ],
-  items: [],
+  items: [
+    {
+      id: 1,
+      seller_id: 2,
+      title: 'Business Information Systems & E-Commerce Textbook',
+      description: 'Comprehensive university textbook for business computing, e-commerce concepts, and ICT management. In excellent condition with clean pages.',
+      price: 45000,
+      category: 'Textbooks and Academic Materials',
+      condition_state: 'Like New',
+      image_url: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-20T10:00:00.000Z'
+    },
+    {
+      id: 2,
+      seller_id: 2,
+      title: 'HP ProBook 14-inch Laptop (Intel Core i5, 8GB RAM, 256GB SSD)',
+      description: 'Ideal student laptop for coursework, research, programming, and presentations. Battery lasts 4+ hours, comes with original charger.',
+      price: 780000,
+      category: 'Electronics and Gadgets',
+      condition_state: 'Used',
+      image_url: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-21T09:30:00.000Z'
+    },
+    {
+      id: 3,
+      seller_id: 2,
+      title: 'Ergonomic Student Study Desk & Wooden Swivel Chair',
+      description: 'Sturdy wooden study desk with dual drawer compartments and comfortable back-support chair. Perfect for hostel/room study setup.',
+      price: 130000,
+      category: 'Furniture and Accommodation Items',
+      condition_state: 'Like New',
+      image_url: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-22T14:15:00.000Z'
+    },
+    {
+      id: 4,
+      seller_id: 2,
+      title: 'Noise-Cancelling Wireless Bluetooth Headphones',
+      description: 'Over-ear rechargeable headphones with deep bass and clear microphone for online lectures, study sessions, and zoom meetings.',
+      price: 85000,
+      category: 'Electronics and Gadgets',
+      condition_state: 'New',
+      image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-23T11:00:00.000Z'
+    },
+    {
+      id: 5,
+      seller_id: 2,
+      title: 'Waterproof Laptop Backpack with USB Charging Port',
+      description: 'Multi-compartment durable campus backpack suitable for 15.6 inch laptops, books, and water bottle. Rainproof fabric.',
+      price: 40000,
+      category: 'Clothing and Fashion',
+      condition_state: 'New',
+      image_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-24T08:20:00.000Z'
+    },
+    {
+      id: 6,
+      seller_id: 2,
+      title: 'Electric Campus Kettle (1.8 Litres, Fast Boil)',
+      description: 'Stainless steel automatic shut-off kettle for hostel tea, coffee, and quick noodles. Energy efficient and in perfect working order.',
+      price: 35000,
+      category: 'Other Campus Essentials',
+      condition_state: 'Like New',
+      image_url: 'https://images.unsplash.com/photo-1594213114663-ddf4f240f08f?w=600&auto=format&fit=crop&q=80',
+      status: 'active',
+      created_at: '2026-11-25T16:45:00.000Z'
+    }
+  ],
   orders: [],
   order_items: [],
   payments: [],
@@ -30,7 +113,7 @@ const INITIAL_DATA = {
 // Automatically purge any previous stored sessions and local state
 try {
   if (typeof window !== 'undefined' && window.localStorage) {
-    const staleKeys = ['unitrade_campus_db', 'unitrade_campus_db_v2', 'unitrade_campus_db_v3', 'unitrade_campus_db_v3_clean', 'unitrade_campus_db_v4_clean'];
+    const staleKeys = ['unitrade_campus_db', 'unitrade_campus_db_v2', 'unitrade_campus_db_v3', 'unitrade_campus_db_v3_clean', 'unitrade_campus_db_v4_clean', 'unitrade_campus_db_v5_clean'];
     staleKeys.forEach(k => localStorage.removeItem(k));
     localStorage.removeItem('unitrade_token');
   }
