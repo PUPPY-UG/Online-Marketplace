@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   Search, 
@@ -7,15 +7,37 @@ import {
   Coins, 
   Clock, 
   ArrowRight,
-  ShoppingBag
+  ShoppingBag,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
+import ProductCard from '../components/ProductCard';
 import heroBg from '../assets/hero-bg.jpg';
 
-export default function Home() {
+export default function Home({ onToast }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [featuredItems, setFeaturedItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { isAuthenticated, isSeller } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    async function loadFeatured() {
+      try {
+        setLoading(true);
+        const res = await api.getFeaturedItems();
+        if (res.success && res.items) {
+          setFeaturedItems(res.items);
+        }
+      } catch (e) {
+        console.error('Failed to load featured items:', e);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadFeatured();
+  }, []);
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
@@ -85,10 +107,9 @@ export default function Home() {
             </form>
           </div>
 
-          {/* Four Feature Cards - Positioned comfortably below the ornament with 18rem margin so BOTH 'merry' and 'christmas' are 100% clearly visible */}
+          {/* Four Feature Cards */}
           <div 
-            style={{ marginTop: '18rem' }}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left"
+            className="mt-6 sm:mt-12 md:mt-24 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left"
           >
             
             {/* Card 1: Zero Scams */}
@@ -138,7 +159,7 @@ export default function Home() {
           </div>
 
           {/* Quick Action Navigation Shortcuts */}
-          <div className="mt-10 flex flex-wrap justify-center items-center gap-3 pb-16">
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-3 pb-8">
             <Link
               to="/products"
               className="px-6 py-2.5 rounded-xl bg-brand-orange hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-orange-500/25 flex items-center space-x-2"
@@ -155,6 +176,47 @@ export default function Home() {
             </Link>
           </div>
 
+        </div>
+      </section>
+
+      {/* Live Campus Listings Section - Visible to every user on every mobile & desktop device */}
+      <section className="relative z-10 bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <div className="flex items-center space-x-2 text-brand-orange text-xs font-bold uppercase tracking-wider mb-1">
+                <Sparkles className="w-4 h-4" />
+                <span>Featured Campus Items</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Fresh Listings from UCU Students
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Real second-hand items available for handover right on campus
+              </p>
+            </div>
+            <Link
+              to="/products"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold transition-colors shadow-sm"
+            >
+              <span>View Full Catalog</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Responsive Mobile/Desktop Product Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {featuredItems.map((item) => (
+              <ProductCard key={item.id} item={item} onToast={onToast} />
+            ))}
+          </div>
+
+          {featuredItems.length === 0 && !loading && (
+            <div className="text-center py-12 bg-white rounded-2xl border border-slate-200">
+              <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <p className="text-sm font-semibold text-slate-600">No products found yet.</p>
+            </div>
+          )}
         </div>
       </section>
 
