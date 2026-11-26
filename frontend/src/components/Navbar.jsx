@@ -102,8 +102,9 @@ export default function Navbar() {
             {/* Marketplace Explorer */}
             <Link
               to="/products"
-              className="hidden lg:flex items-center space-x-1.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white border border-slate-700/60 transition-colors"
             >
+              <Store className="w-4 h-4 text-brand-orange" />
               <span>Explore</span>
             </Link>
 

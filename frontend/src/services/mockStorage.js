@@ -280,10 +280,10 @@ export const mockStorage = {
       const seller = data.users.find(u => u.id === item.seller_id) || {};
       return {
         ...item,
-        seller_name: seller.full_name || 'UCU Student',
-        seller_phone: seller.phone || '+256 700 000000',
+        seller_name: item.seller_name || seller.full_name || 'UCU Student',
+        seller_phone: item.seller_phone || seller.phone || '+256 700 000000',
         seller_email: seller.email || '',
-        seller_residence: seller.campus_residence || 'UCU Mukono'
+        seller_residence: item.seller_residence || seller.campus_residence || 'UCU Mukono'
       };
     });
 
@@ -324,10 +324,10 @@ export const mockStorage = {
       success: true,
       item: {
         ...item,
-        seller_name: seller.full_name || 'UCU Student',
-        seller_phone: seller.phone || '+256 700 000000',
+        seller_name: item.seller_name || seller.full_name || 'UCU Student',
+        seller_phone: item.seller_phone || seller.phone || '+256 700 000000',
         seller_email: seller.email || '',
-        seller_residence: seller.campus_residence || 'UCU Mukono'
+        seller_residence: item.seller_residence || seller.campus_residence || 'UCU Mukono'
       },
       sellerStats: {
         totalReviews: reviews.length,
@@ -639,6 +639,10 @@ export const mockStorage = {
     const newItem = {
       id: newId,
       seller_id: user ? user.id : 2,
+      seller_name: user?.full_name || itemData.seller_name || 'UCU Student',
+      seller_phone: user?.phone || itemData.seller_phone || '+256 700 000000',
+      seller_residence: user?.campus_residence || itemData.seller_residence || 'UCU Mukono',
+      seller_email: user?.email || itemData.seller_email || '',
       title: itemData.title,
       description: itemData.description,
       price: Number(itemData.price),
