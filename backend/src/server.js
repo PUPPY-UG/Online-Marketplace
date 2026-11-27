@@ -85,8 +85,8 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Initialize database and start HTTP server when run standalone (not serverless)
-if (process.env.VERCEL !== '1') {
+// Initialize database and start HTTP server when run standalone or as a service
+if (require.main === module || (process.env.VERCEL !== '1' && !process.env.VERCEL_ENV)) {
   async function startServer() {
     await initDatabase();
     app.listen(PORT, () => {
@@ -101,7 +101,7 @@ if (process.env.VERCEL !== '1') {
   }
   startServer();
 } else {
-  // In Vercel serverless, initialize db synchronously or on first request
+  // In Vercel serverless, initialize db asynchronously on invocation
   initDatabase().catch(err => console.error('[UniTrade DB Init Error]:', err));
 }
 
